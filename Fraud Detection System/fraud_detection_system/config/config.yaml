@@ -1,0 +1,27 @@
+model:
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    
+  lightgbm:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    num_leaves: 31
+    
+feature_engineering:
+  velocity_windows: [1, 5, 15, 30, 60]  
+  frequency_windows: [24, 72, 168]     
+  rolling_windows: [7, 14, 30]         
+  
+smote:
+  sampling_strategy: 0.5
+  k_neighbors: 5
+  
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
