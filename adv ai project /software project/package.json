@@ -1,0 +1,15 @@
+{
+  "name": "convocraft",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @convocraft/api\" \"npm run dev -w @convocraft/web\"",
+    "build": "npm run build -w @convocraft/api && npm run build -w @convocraft/web",
+    "test": "npm run test -w @convocraft/api",
+    "start": "npm run start -w @convocraft/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
